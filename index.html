@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Playlist Selector for YT</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f9f9f9;
+      color: #1a1a1a;
+      line-height: 1.75;
+      padding: 48px 24px 80px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 48px 56px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e00;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 36px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    p { margin-bottom: 14px; font-size: 15px; }
+
+    ul {
+      margin: 8px 0 14px 20px;
+      font-size: 15px;
+    }
+
+    ul li { margin-bottom: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 12px 0 20px;
+    }
+
+    th {
+      background: #f4f4f4;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      border: 1px solid #e0e0e0;
+    }
+
+    td {
+      padding: 10px 14px;
+      border: 1px solid #e0e0e0;
+      vertical-align: top;
+    }
+
+    .highlight {
+      background: #fff8e1;
+      border-left: 3px solid #f5a623;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+
+    a { color: #1a73e8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <span class="badge">Chrome Extension</span>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Playlist Selector for YT &nbsp;·&nbsp; Last updated: June 28, 2026</p>
+
+  <h2>1. Overview</h2>
+  <p>
+    Playlist Selector for YT ("the Extension") is a Chrome browser extension that allows users to add YouTube videos to their playlists directly from YouTube video cards. This Privacy Policy explains what data the Extension accesses, how it is used, and how it is protected.
+  </p>
+  <p>
+    The developer does not operate any server to collect, store, or process your personal information. All data handling occurs locally in your browser or through Google's official YouTube Data API on your behalf.
+  </p>
+
+  <h2>2. Data Accessed and Used</h2>
+  <p>The Extension accesses the following data solely to provide its core functionality:</p>
+
+  <table>
+    <tr>
+      <th>Data</th>
+      <th>Source</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>Video ID, title, channel name, video URL</td>
+      <td>YouTube page (DOM)</td>
+      <td>To identify the video you select for playlist addition</td>
+    </tr>
+    <tr>
+      <td>Your playlist list (playlist ID, title)</td>
+      <td>YouTube Data API v3</td>
+      <td>To display your playlists for selection</td>
+    </tr>
+    <tr>
+      <td>Video IDs within each playlist</td>
+      <td>YouTube Data API v3</td>
+      <td>To check if a video is already in a playlist</td>
+    </tr>
+    <tr>
+      <td>OAuth access token</td>
+      <td>Chrome Identity API</td>
+      <td>To authenticate API calls on your behalf</td>
+    </tr>
+  </table>
+
+  <div class="highlight">
+    ⚠️ The Extension does <strong>not</strong> access your email address, name, profile photo, or any other personal account information. The OAuth scope is limited to YouTube Data access only.
+  </div>
+
+  <h2>3. Local Storage</h2>
+  <p>The Extension stores the following data locally in your browser only:</p>
+
+  <table>
+    <tr>
+      <th>Storage</th>
+      <th>Contents</th>
+    </tr>
+    <tr>
+      <td><code>chrome.storage.local</code></td>
+      <td>Selected video info (ID, title, URL, channel name), destination playlist ID, playlist cache (IDs, titles, video mappings, fetch timestamp), added video IDs</td>
+    </tr>
+    <tr>
+      <td><code>chrome.storage.sync</code></td>
+      <td>Extension settings (options). If Chrome Sync is enabled, this is synced to your own Google account via Chrome's built-in mechanism — not to any developer server.</td>
+    </tr>
+  </table>
+
+  <p>This data is never transmitted to the developer or any third party.</p>
+
+  <h2>4. External Communications</h2>
+  <p>The Extension communicates with only one external endpoint:</p>
+  <ul>
+    <li><strong>Google YouTube Data API v3</strong> (<code>https://www.googleapis.com/youtube/v3</code>) — used exclusively to fetch your playlists and add videos to playlists, using your OAuth token, in direct response to your actions.</li>
+  </ul>
+  <p>
+    There is no developer-operated server, no analytics, no telemetry, no tracking, and no WebSocket connections. All operational logs are output to the browser's local DevTools console only and are never transmitted.
+  </p>
+
+  <h2>5. Authentication</h2>
+  <p>
+    The Extension uses Google OAuth 2.0 via Chrome's built-in <code>chrome.identity.getAuthToken</code> API. The access token is used only to make YouTube Data API calls on your behalf. The token is managed by Chrome internally and is not stored by the Extension in any persistent storage.
+  </p>
+
+  <h2>6. Data Sharing</h2>
+  <p>
+    We do not sell, trade, rent, or share your data with any third party. Your data is used solely to provide the Extension's core functionality and is never used for advertising, profiling, or any purpose beyond what you directly request.
+  </p>
+
+  <h2>7. Data Deletion</h2>
+  <p>
+    All locally stored data (cache, selected videos, settings) can be cleared at any time by:
+  </p>
+  <ul>
+    <li>Removing the Extension from Chrome (this deletes all local storage)</li>
+    <li>Clearing the Extension's storage via Chrome's extension settings</li>
+    <li>Revoking OAuth access via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions page</a></li>
+  </ul>
+
+  <h2>8. Children's Privacy</h2>
+  <p>
+    The Extension is not directed at children under the age of 13. We do not knowingly collect any information from children.
+  </p>
+
+  <h2>9. Changes to This Policy</h2>
+  <p>
+    We may update this Privacy Policy from time to time. The updated version will be posted on this page with a revised "Last updated" date. Continued use of the Extension after changes constitutes acceptance of the updated policy.
+  </p>
+
+  <h2>10. Contact</h2>
+  <p>
+    If you have questions about this Privacy Policy, please contact us via the Chrome Web Store support page for Playlist Selector for YT.
+  </p>
+
+  <h2>11. Google Privacy Policy</h2>
+  <p>
+    This Extension uses Google APIs. Your use of Google services is also subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+  </p>
+
+  <footer>
+    &copy; 2026 Playlist Selector for YT. All rights reserved.
+  </footer>
+
+</div>
+</body>
+</html>
