@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – Playlist Selector for YT</title>
+  <title>Playlist Selector for YT – Bulk-add YouTube videos to your playlists</title>
+  <meta name="description" content="A Chrome extension that lets you select multiple videos on a YouTube page and add them to your playlists in one action." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -34,6 +35,15 @@
       margin-bottom: 12px;
     }
 
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 8px;
+    }
+
+    .hero svg { flex: none; }
+
     h1 {
       font-size: 28px;
       font-weight: 700;
@@ -41,10 +51,10 @@
       margin-bottom: 8px;
     }
 
-    .meta {
-      font-size: 13px;
-      color: #888;
-      margin-bottom: 36px;
+    .tagline {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 28px;
     }
 
     h2 {
@@ -58,12 +68,12 @@
 
     p { margin-bottom: 14px; font-size: 15px; }
 
-    ul {
+    ul, ol {
       margin: 8px 0 14px 20px;
       font-size: 15px;
     }
 
-    ul li { margin-bottom: 6px; }
+    ul li, ol li { margin-bottom: 6px; }
 
     table {
       width: 100%;
@@ -95,6 +105,26 @@
       margin: 16px 0;
     }
 
+    .cta {
+      display: inline-block;
+      background: #cc0000;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 24px;
+      margin: 4px 0 8px;
+    }
+
+    .cta:hover { background: #a80000; text-decoration: none; }
+
+    code {
+      background: #f4f4f4;
+      border-radius: 3px;
+      font-size: 13px;
+      padding: 1px 5px;
+    }
+
     a { color: #1a73e8; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
@@ -106,8 +136,12 @@
       color: #aaa;
     }
 
+    footer a { color: #888; }
+
     @media (max-width: 600px) {
       .container { padding: 32px 24px; }
+      .hero { gap: 14px; }
+      .hero svg { width: 56px; height: 56px; }
     }
   </style>
 </head>
@@ -115,123 +149,97 @@
 <div class="container">
 
   <span class="badge">Chrome Extension</span>
-  <h1>Privacy Policy</h1>
-  <p class="meta">Playlist Selector for YT &nbsp;·&nbsp; Last updated: June 28, 2026</p>
 
-  <h2>1. Overview</h2>
+  <div class="hero">
+    <svg width="72" height="72" viewBox="0 0 128 128" role="img" aria-label="Playlist Selector for YT logo">
+      <rect x="0" y="0" width="128" height="128" rx="26" fill="#cc0000"/>
+      <g fill="#ffffff">
+        <rect x="20" y="32" width="54" height="12" rx="6"/>
+        <rect x="20" y="58" width="54" height="12" rx="6"/>
+        <rect x="20" y="84" width="54" height="12" rx="6"/>
+        <rect x="77" y="58" width="38" height="12" rx="3"/>
+        <rect x="90" y="45" width="12" height="38" rx="3"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Playlist Selector for YT</h1>
+      <p class="tagline">Select several videos on a YouTube page and add them all to a playlist in one action.</p>
+    </div>
+  </div>
+
   <p>
-    Playlist Selector for YT ("the Extension") is a Chrome browser extension that allows users to add YouTube videos to their playlists directly from YouTube video cards. This Privacy Policy explains what data the Extension accesses, how it is used, and how it is protected.
+    <a class="cta" href="https://chromewebstore.google.com/detail/kdnhpfeobinihnijfcphoekaahpeebla" target="_blank" rel="noopener">Get it on the Chrome Web Store</a>
   </p>
+
+  <h2>What it does</h2>
   <p>
-    The developer does not operate any server to collect, store, or process your personal information. All data handling occurs locally in your browser or through Google's official YouTube Data API on your behalf.
+    Adding videos to a YouTube playlist normally means opening each video, clicking Save, and choosing a
+    playlist &mdash; one video at a time. This extension puts a panel on the YouTube page itself, so you can
+    tick several videos and send them to a playlist together.
   </p>
+  <ul>
+    <li>A checkbox appears on every video card on the page.</li>
+    <li>Each card is labelled <strong>Already added</strong> or <strong>Not added</strong>, so you never add a duplicate by mistake.</li>
+    <li>One click selects every video that is not yet in any of your playlists.</li>
+    <li>You can create a new playlist without leaving the page.</li>
+  </ul>
 
-  <h2>2. Data Accessed and Used</h2>
-  <p>The Extension accesses the following data solely to provide its core functionality:</p>
+  <h2>How to use it</h2>
+  <ol>
+    <li>Open YouTube. The panel appears on the right side of the page.</li>
+    <li>Press <strong>Load all playlists</strong>. The first time, Google asks you to grant access.</li>
+    <li>Choose the videos you want &mdash; individually, or with <strong>Select not added</strong>.</li>
+    <li>Pick a destination playlist, then press <strong>Add all selected</strong>.</li>
+  </ol>
 
+  <h2>What it can access, and why</h2>
+  <p>
+    The extension asks for a single permission: access to your own YouTube account data. It is used for four
+    things, and nothing else.
+  </p>
   <table>
     <tr>
-      <th>Data</th>
-      <th>Source</th>
-      <th>Purpose</th>
+      <th>Operation</th>
+      <th>Why it is needed</th>
     </tr>
     <tr>
-      <td>Video ID, title, channel name, video URL</td>
-      <td>YouTube page (DOM)</td>
-      <td>To identify the video you select for playlist addition</td>
+      <td>Read your playlists</td>
+      <td>To show you the list of playlists you can add videos to</td>
     </tr>
     <tr>
-      <td>Your playlist list (playlist ID, title)</td>
-      <td>YouTube Data API v3</td>
-      <td>To display your playlists for selection</td>
+      <td>Read the videos in those playlists</td>
+      <td>To mark each video on the page as already added or not, and to prevent duplicates</td>
     </tr>
     <tr>
-      <td>Video IDs within each playlist</td>
-      <td>YouTube Data API v3</td>
-      <td>To check if a video is already in a playlist</td>
+      <td>Add a video to a playlist</td>
+      <td>The core function of the extension</td>
     </tr>
     <tr>
-      <td>OAuth access token</td>
-      <td>Chrome Identity API</td>
-      <td>To authenticate API calls on your behalf</td>
+      <td>Create a playlist</td>
+      <td>Only when you ask for a new playlist</td>
     </tr>
   </table>
 
   <div class="highlight">
-    ⚠️ The Extension does <strong>not</strong> access your email address, name, profile photo, or any other personal account information. The OAuth scope is limited to YouTube Data access only.
+    There is no server behind this extension. Nothing is sent anywhere except to Google's own YouTube Data
+    API, on your behalf, when you press a button. No analytics, no telemetry, no tracking. Your email address,
+    name and profile photo are never accessed.
   </div>
 
-  <h2>3. Local Storage</h2>
-  <p>The Extension stores the following data locally in your browser only:</p>
-
-  <table>
-    <tr>
-      <th>Storage</th>
-      <th>Contents</th>
-    </tr>
-    <tr>
-      <td><code>chrome.storage.local</code></td>
-      <td>Selected video info (ID, title, URL, channel name), destination playlist ID, playlist cache (IDs, titles, video mappings, fetch timestamp), added video IDs</td>
-    </tr>
-    <tr>
-      <td><code>chrome.storage.sync</code></td>
-      <td>Extension settings (options). If Chrome Sync is enabled, this is synced to your own Google account via Chrome's built-in mechanism — not to any developer server.</td>
-    </tr>
-  </table>
-
-  <p>This data is never transmitted to the developer or any third party.</p>
-
-  <h2>4. External Communications</h2>
-  <p>The Extension communicates with only one external endpoint:</p>
-  <ul>
-    <li><strong>Google YouTube Data API v3</strong> (<code>https://www.googleapis.com/youtube/v3</code>) — used exclusively to fetch your playlists and add videos to playlists, using your OAuth token, in direct response to your actions.</li>
-  </ul>
   <p>
-    There is no developer-operated server, no analytics, no telemetry, no tracking, and no WebSocket connections. All operational logs are output to the browser's local DevTools console only and are never transmitted.
+    Full details are in the <a href="privacy.html">Privacy Policy</a>. You can revoke access at any time from
+    your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions page</a>.
   </p>
 
-  <h2>5. Authentication</h2>
+  <h2>Support</h2>
   <p>
-    The Extension uses Google OAuth 2.0 via Chrome's built-in <code>chrome.identity.getAuthToken</code> API. The access token is used only to make YouTube Data API calls on your behalf. The token is managed by Chrome internally and is not stored by the Extension in any persistent storage.
-  </p>
-
-  <h2>6. Data Sharing</h2>
-  <p>
-    We do not sell, trade, rent, or share your data with any third party. Your data is used solely to provide the Extension's core functionality and is never used for advertising, profiling, or any purpose beyond what you directly request.
-  </p>
-
-  <h2>7. Data Deletion</h2>
-  <p>
-    All locally stored data (cache, selected videos, settings) can be cleared at any time by:
-  </p>
-  <ul>
-    <li>Removing the Extension from Chrome (this deletes all local storage)</li>
-    <li>Clearing the Extension's storage via Chrome's extension settings</li>
-    <li>Revoking OAuth access via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions page</a></li>
-  </ul>
-
-  <h2>8. Children's Privacy</h2>
-  <p>
-    The Extension is not directed at children under the age of 13. We do not knowingly collect any information from children.
-  </p>
-
-  <h2>9. Changes to This Policy</h2>
-  <p>
-    We may update this Privacy Policy from time to time. The updated version will be posted on this page with a revised "Last updated" date. Continued use of the Extension after changes constitutes acceptance of the updated policy.
-  </p>
-
-  <h2>10. Contact</h2>
-  <p>
-    If you have questions about this Privacy Policy, please contact us via the Chrome Web Store support page for Playlist Selector for YT.
-  </p>
-
-  <h2>11. Google Privacy Policy</h2>
-  <p>
-    This Extension uses Google APIs. Your use of Google services is also subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+    Questions, bug reports and feature requests are welcome through the support tab on the
+    <a href="https://chromewebstore.google.com/detail/kdnhpfeobinihnijfcphoekaahpeebla/support" target="_blank" rel="noopener">Chrome Web Store listing</a>.
   </p>
 
   <footer>
-    &copy; 2026 Playlist Selector for YT. All rights reserved.
+    &copy; 2026 Playlist Selector for YT. All rights reserved. &nbsp;&middot;&nbsp;
+    <a href="privacy.html">Privacy Policy</a>
   </footer>
 
 </div>
